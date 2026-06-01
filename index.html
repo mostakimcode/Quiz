@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuestForge Quiz Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="hero-bar">
+            <div class="brand">
+                <span class="brand-icon">QF</span>
+                <div>
+                    <h1>QuestForge</h1>
+                    <p>Next-level quiz creation for players, learners, and champs.</p>
+                </div>
+            </div>
+            <div class="tag">Competitive · Cool · Instant</div>
+        </header>
+
+        <main>
+            <section class="panel panel-glow" id="api-panel">
+                <div class="panel-hero">
+                    <h2>Enter your API key</h2>
+                    <p>Secure access unlocks your custom quiz workspace.</p>
+                </div>
+                <div class="panel-body">
+                    <div class="form-item">
+                        <label class="field-label" for="apiKey">API Key</label>
+                        <input id="apiKey" type="password" placeholder="Paste your API key here" />
+                    </div>
+                    <button id="unlockBtn" class="btn btn-primary" type="button">Unlock Generator</button>
+                    <p class="hint">No actual network request is required to use this demo.</p>
+                </div>
+            </section>
+
+            <section class="panel hidden" id="generator-panel">
+                <div class="panel-hero panel-hero-secondary">
+                    <h2>Build your quiz</h2>
+                    <p>Choose topic, question count, and timer to launch a fast-paced challenge.</p>
+                </div>
+                <div class="panel-body">
+                    <div class="form-item">
+                        <label class="field-label" for="topic">Topic</label>
+                        <input id="topic" type="text" placeholder="E.g. Space, Coding, History" />
+                    </div>
+                    <div class="grid-two">
+                        <div class="form-item">
+                            <label class="field-label" for="count">Number of questions</label>
+                            <input id="count" type="number" min="1" max="20" value="5" />
+                        </div>
+                        <div class="form-item">
+                            <label class="field-label" for="time">Time per question (seconds)</label>
+                            <input id="time" type="number" min="10" max="180" value="20" />
+                        </div>
+                    </div>
+                    <div class="form-item">
+                        <label class="field-label" for="difficulty">Difficulty</label>
+                        <select id="difficulty" class="form-select">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="controls-row">
+                        <button id="startBtn" class="btn btn-secondary" type="button">Generate Quiz</button>
+                        <button id="changeApiBtn" class="btn btn-secondary" type="button"
+                            style="margin-left: 10px;">Change API Key</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel hidden" id="quiz-panel">
+                <div class="panel-hero panel-hero-action">
+                    <div>
+                        <h2>Quiz In Progress</h2>
+                        <p class="meta-text" id="quizMeta">Topic • 5 Questions • 20s each</p>
+                    </div>
+                    <div class="score-card">
+                        <strong>Score</strong>
+                        <span id="scoreDisplay">0 / 5</span>
+                    </div>
+                </div>
+                <div class="panel-body quiz-card">
+                    <div class="quiz-status">
+                        <span id="questionCounter">Question 1</span>
+                        <span class="timer" id="timerDisplay">00:20</span>
+                    </div>
+                    <div class="question-text" id="questionText">Choose the correct answer to begin.</div>
+                    <div class="answer-grid" id="answersContainer"></div>
+                    <div class="controls-row quiz-controls">
+                        <button id="prevBtn" class="btn btn-secondary" type="button" disabled
+                            style="display: none;">Previous</button>
+                        <button id="skipBtn" class="btn btn-secondary" type="button">Skip</button>
+                        <button id="nextBtn" class="btn btn-secondary" type="button" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel hidden" id="result-panel">
+                <div class="panel-hero panel-hero-secondary">
+                    <h2>Quiz Results</h2>
+                    <p>See your accuracy and a performance comment.</p>
+                </div>
+                <div class="panel-body result-body">
+                    <div class="result-summary">
+                        <div class="result-stat">
+                            <span class="result-label">Correct</span>
+                            <strong id="correctCount">0</strong>
+                        </div>
+                        <div class="result-stat">
+                            <span class="result-label">Total</span>
+                            <strong id="totalCount">0</strong>
+                        </div>
+                        <div class="result-stat">
+                            <span class="result-label">Accuracy</span>
+                            <strong id="accuracy">0%</strong>
+                        </div>
+                    </div>
+                    <div class="result-comment" id="resultComment">Great effort — complete your quiz to see your
+                        comment.</div>
+                    <div class="result-actions">
+                        <button id="summaryBtn" class="btn btn-secondary" type="button">Quiz Summary</button>
+                        <button id="restartBtn" class="btn btn-primary" type="button">Try another quiz</button>
+                    </div>
+                    <div id="summaryList" class="summary-list hidden" aria-hidden="true"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
